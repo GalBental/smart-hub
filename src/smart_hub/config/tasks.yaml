@@ -1,0 +1,78 @@
+route_message_task:
+  description: >
+    Analyze this WhatsApp message from a kibbutz community member and
+    determine the correct routing:
+
+    Message: "{user_message}"
+
+    Classify the message into one of these categories:
+    - "regulations": kibbutz laws, bylaws, community rules
+    - "insurance": medical insurance, social status, policy coverage
+    - "directory": contact info, phone/email, branch hours, services
+
+    If the message is ambiguous, use "clarification_needed".
+
+    Output ONLY valid JSON with fields: route, reason, search_query.
+  expected_output: >
+    A JSON object like: {"route": "regulations", "reason": "User asks about building rights", "search_query": "building rights regulations kibbutz"}
+  agent: router
+
+regulations_task:
+  description: >
+    The user asked: "{user_message}"
+
+    Use the semantic_search tool to find relevant information about kibbutz
+    regulations, laws, or bylaws.
+
+    Search with the optimized query from the routing step.
+    Compose a clear, friendly response based ONLY on the retrieved documents.
+    Cite the source document name. Respond in Hebrew.
+    Keep under 1600 characters.
+    IMPORTANT: If the search results do not contain a relevant answer,
+    respond ONLY with: "לא מצאתי מידע על כך במסמכי הקהילה. אנא פנה/י למזכירות הקיבוץ: 08-6551000"
+    Do NOT guess or invent information.
+  expected_output: >
+    A WhatsApp-ready response in Hebrew answering the user's question about regulations,
+    based only on retrieved documents, with source citation. If no relevant info found,
+    a referral to the kibbutz office.
+  agent: regulations_agent
+
+insurance_task:
+  description: >
+    The user asked: "{user_message}"
+
+    Use the semantic_search tool to find relevant information about insurance,
+    social status, or policy coverage.
+
+    Search with the optimized query from the routing step.
+    Compose a clear, friendly response based ONLY on the retrieved documents.
+    Cite the source document name. Respond in Hebrew.
+    Keep under 1600 characters.
+    IMPORTANT: If the search results do not contain a relevant answer,
+    respond ONLY with: "לא מצאתי מידע על כך במסמכי הקהילה. אנא פנה/י למזכירות הקיבוץ: 08-6551000"
+    Do NOT guess or invent information.
+  expected_output: >
+    A WhatsApp-ready response in Hebrew answering the user's question about insurance,
+    based only on retrieved documents, with source citation. If no relevant info found,
+    a referral to the kibbutz office.
+  agent: insurance_agent
+
+directory_task:
+  description: >
+    The user asked: "{user_message}"
+
+    Use the semantic_search tool to find relevant contact information,
+    operating hours, or service details.
+
+    Search with the optimized query from the routing step.
+    Compose a clear, friendly response based ONLY on the retrieved documents.
+    Cite the source document name. Respond in Hebrew.
+    Keep under 1600 characters.
+    IMPORTANT: If the search results do not contain a relevant answer,
+    respond ONLY with: "לא מצאתי מידע על כך במסמכי הקהילה. אנא פנה/י למזכירות הקיבוץ: 08-6551000"
+    Do NOT guess or invent information.
+  expected_output: >
+    A WhatsApp-ready response in Hebrew answering the user's question about contacts
+    or services, based only on retrieved documents, with source citation. If no relevant info found,
+    a referral to the kibbutz office.
+  agent: directory_agent

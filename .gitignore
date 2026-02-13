@@ -1,0 +1,12 @@
+.env
+__pycache__/
+.DS_Store
+data/
+token.json
+credentials.json
+*.pyc
+.venv/
+ngrok.exe
+ngrok.yml
+chroma_db/
+test_server.py
